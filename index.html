@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winning With Tony Hobbs</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: #7a6230;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --card: #161616;
+    --border: rgba(201,168,76,0.18);
+    --text: #f0ece0;
+    --muted: #8a8070;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–black);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+overflow-x: hidden;
+}
+
+/* WATERMARK */
+.watermark {
+position: fixed;
+bottom: 18px;
+right: 18px;
+z-index: 9999;
+background: rgba(201,168,76,0.95);
+color: #0A0A0A;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 0.04em;
+padding: 7px 13px;
+border-radius: 4px;
+pointer-events: none;
+user-select: none;
+box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+}
+
+/* TOP BAR */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 18px 40px;
+background: rgba(10,10,10,0.85);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(–border);
+}
+
+.nav-logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 18px;
+font-weight: 700;
+color: var(–gold);
+letter-spacing: 0.02em;
+}
+
+.nav-links {
+display: flex;
+gap: 32px;
+list-style: none;
+}
+
+.nav-links a {
+color: var(–muted);
+text-decoration: none;
+font-size: 13px;
+font-weight: 500;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(–gold); }
+
+.nav-cta {
+background: var(–gold);
+color: var(–black);
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+padding: 10px 22px;
+border-radius: 3px;
+text-decoration: none;
+transition: background 0.2s, transform 0.15s;
+}
+
+.nav-cta:hover { background: var(–gold-light); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+min-height: 100vh;
+display: flex;
+align-items: center;
+position: relative;
+overflow: hidden;
+padding: 120px 40px 80px;
+}
+
+.hero-bg {
+position: absolute;
+inset: 0;
+background:
+radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+radial-gradient(ellipse 40% 80% at 0% 100%, rgba(201,168,76,0.05) 0%, transparent 60%);
+}
+
+.hero-lines {
+position: absolute;
+inset: 0;
+background-image:
+linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+background-size: 60px 60px;
+}
+
+.hero-inner {
+position: relative;
+max-width: 1100px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 60px;
+align-items: center;
+width: 100%;
+}
+
+.hero-tag {
+display: inline-block;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–gold);
+border: 1px solid var(–border);
+padding: 7px 16px;
+border-radius: 2px;
+margin-bottom: 28px;
+animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(42px, 5vw, 68px);
+font-weight: 900;
+line-height: 1.05;
+color: var(–text);
+margin-bottom: 24px;
+animation: fadeUp 0.9s 0.1s ease both;
+}
+
+.hero h1 span {
+color: var(–gold);
+display: block;
+}
+
+.hero-sub {
+font-size: 17px;
+line-height: 1.7;
+color: var(–muted);
+max-width: 460px;
+margin-bottom: 40px;
+font-weight: 300;
+animation: fadeUp 1s 0.2s ease both;
+}
+
+.hero-btns {
+display: flex;
+gap: 16px;
+flex-wrap: wrap;
+animation: fadeUp 1s 0.3s ease both;
+}
+
+.btn-primary {
+background: var(–gold);
+color: var(–black);
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+padding: 16px 32px;
+border-radius: 3px;
+text-decoration: none;
+transition: all 0.2s;
+display: inline-block;
+}
+
+.btn-primary:hover { background: var(–gold-light); transform: translateY(-2px); }
+
+.btn-outline {
+border: 1px solid var(–border);
+color: var(–text);
+font-size: 13px;
+font-weight: 500;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+padding: 16px 32px;
+border-radius: 3px;
+text-decoration: none;
+transition: all 0.2s;
+display: inline-block;
+}
+
+.btn-outline:hover { border-color: var(–gold); color: var(–gold); }
+
+/* Hero Right — Stats Card */
+.hero-right {
+animation: fadeUp 1s 0.4s ease both;
+}
+
+.hero-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 40px;
+position: relative;
+overflow: hidden;
+}
+
+.hero-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 3px;
+background: linear-gradient(90deg, var(–gold), transparent);
+}
+
+.stat-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 28px;
+margin-bottom: 32px;
+}
+
+.stat-item {}
+
+.stat-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 36px;
+font-weight: 700;
+color: var(–gold);
+line-height: 1;
+margin-bottom: 6px;
+}
+
+.stat-label {
+font-size: 12px;
+font-weight: 500;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: var(–muted);
+}
+
+.hero-card-quote {
+border-top: 1px solid var(–border);
+padding-top: 28px;
+font-size: 15px;
+line-height: 1.7;
+color: var(–muted);
+font-style: italic;
+}
+
+.hero-card-quote strong {
+color: var(–gold);
+font-style: normal;
+}
+
+/* SECTION BASE */
+section {
+padding: 100px 40px;
+}
+
+.section-inner {
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.section-tag {
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 16px;
+display: block;
+}
+
+.section-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(32px, 4vw, 50px);
+font-weight: 700;
+line-height: 1.1;
+color: var(–text);
+margin-bottom: 20px;
+}
+
+.section-sub {
+font-size: 16px;
+color: var(–muted);
+line-height: 1.7;
+max-width: 520px;
+font-weight: 300;
+}
+
+/* ABOUT */
+.about { background: var(–dark); }
+
+.about-grid {
+display: grid;
+grid-template-columns: 1fr 1.2fr;
+gap: 80px;
+align-items: center;
+}
+
+.about-left {}
+
+.about-image-wrap {
+position: relative;
+display: inline-block;
+}
+
+.about-image-placeholder {
+width: 100%;
+aspect-ratio: 4/5;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 6px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 12px;
+color: var(–muted);
+font-size: 14px;
+}
+
+.about-image-placeholder svg {
+opacity: 0.3;
+}
+
+.about-accent {
+position: absolute;
+bottom: -16px;
+right: -16px;
+width: 80px;
+height: 80px;
+background: var(–gold);
+border-radius: 4px;
+opacity: 0.12;
+}
+
+.about-text-content {}
+
+.about-text-content p {
+font-size: 16px;
+line-height: 1.8;
+color: var(–muted);
+margin-bottom: 20px;
+font-weight: 300;
+}
+
+.about-pillars {
+display: flex;
+flex-direction: column;
+gap: 14px;
+margin-top: 36px;
+}
+
+.pillar {
+display: flex;
+align-items: center;
+gap: 14px;
+font-size: 14px;
+font-weight: 500;
+color: var(–text);
+}
+
+.pillar-dot {
+width: 8px; height: 8px;
+background: var(–gold);
+border-radius: 50%;
+flex-shrink: 0;
+}
+
+/* OFFERS */
+.offers {}
+
+.offers-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+margin-bottom: 56px;
+flex-wrap: wrap;
+gap: 24px;
+}
+
+.offers-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+}
+
+.offer-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 36px 32px;
+position: relative;
+overflow: hidden;
+transition: border-color 0.25s, transform 0.25s;
+}
+
+.offer-card:hover {
+border-color: var(–gold-dim);
+transform: translateY(-4px);
+}
+
+.offer-card.featured {
+border-color: var(–gold);
+}
+
+.offer-card.featured::before {
+content: ‘MOST POPULAR’;
+position: absolute;
+top: 0; right: 0;
+background: var(–gold);
+color: var(–black);
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.1em;
+padding: 5px 14px;
+border-radius: 0 8px 0 6px;
+}
+
+.offer-icon {
+font-size: 28px;
+margin-bottom: 20px;
+}
+
+.offer-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+font-weight: 700;
+color: var(–text);
+margin-bottom: 12px;
+}
+
+.offer-desc {
+font-size: 14px;
+line-height: 1.7;
+color: var(–muted);
+margin-bottom: 28px;
+font-weight: 300;
+}
+
+.offer-link {
+font-size: 13px;
+font-weight: 600;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: var(–gold);
+text-decoration: none;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: gap 0.2s;
+}
+
+.offer-link:hover { gap: 14px; }
+
+/* TESTIMONIALS */
+.testimonials { background: var(–dark); }
+
+.testi-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+margin-top: 56px;
+}
+
+.testi-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 32px;
+}
+
+.testi-stars {
+color: var(–gold);
+font-size: 14px;
+margin-bottom: 16px;
+letter-spacing: 2px;
+}
+
+.testi-text {
+font-size: 15px;
+line-height: 1.7;
+color: var(–muted);
+margin-bottom: 24px;
+font-weight: 300;
+font-style: italic;
+}
+
+.testi-name {
+font-size: 13px;
+font-weight: 600;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: var(–text);
+}
+
+.testi-handle {
+font-size: 12px;
+color: var(–gold-dim);
+margin-top: 4px;
+}
+
+/* OPT-IN */
+.optin {
+background: var(–black);
+position: relative;
+overflow: hidden;
+}
+
+.optin-bg {
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+}
+
+.optin-inner {
+position: relative;
+max-width: 640px;
+margin: 0 auto;
+text-align: center;
+}
+
+.optin-inner .section-title { margin-bottom: 16px; }
+
+.optin-inner .section-sub {
+margin: 0 auto 44px;
+max-width: 480px;
+font-size: 15px;
+}
+
+.optin-form {
+display: flex;
+flex-direction: column;
+gap: 14px;
+max-width: 420px;
+margin: 0 auto;
+}
+
+.optin-form input {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 4px;
+padding: 16px 20px;
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+outline: none;
+transition: border-color 0.2s;
+width: 100%;
+}
+
+.optin-form input::placeholder { color: var(–muted); }
+.optin-form input:focus { border-color: var(–gold); }
+
+.optin-form button {
+background: var(–gold);
+color: var(–black);
+font-family: ‘DM Sans’, sans-serif;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 18px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+transition: background 0.2s, transform 0.15s;
+width: 100%;
+}
+
+.optin-form button:hover { background: var(–gold-light); transform: translateY(-2px); }
+
+.optin-privacy {
+margin-top: 14px;
+font-size: 12px;
+color: var(–muted);
+}
+
+.optin-bullets {
+display: flex;
+flex-direction: column;
+gap: 12px;
+text-align: left;
+margin-bottom: 40px;
+max-width: 380px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.optin-bullet {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+font-size: 14px;
+color: var(–muted);
+line-height: 1.5;
+}
+
+.optin-bullet-check {
+color: var(–gold);
+font-size: 14px;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+/* FOOTER */
+footer {
+padding: 40px;
+border-top: 1px solid var(–border);
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 20px;
+}
+
+.footer-logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 16px;
+color: var(–gold);
+font-weight: 700;
+}
+
+.footer-links {
+display: flex;
+gap: 28px;
+list-style: none;
+}
+
+.footer-links a {
+font-size: 12px;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: var(–muted);
+text-decoration: none;
+transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(–gold); }
+
+.footer-copy {
+font-size: 12px;
+color: var(–muted);
+text-align: right;
+}
+
+/* DIVIDER LINE */
+.gold-divider {
+width: 48px;
+height: 2px;
+background: var(–gold);
+margin: 24px 0;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(28px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+nav { padding: 16px 20px; }
+.nav-links, .nav-cta { display: none; }
+section { padding: 70px 20px; }
+.hero { padding: 100px 20px 60px; }
+.hero-inner { grid-template-columns: 1fr; gap: 40px; }
+.hero-right { display: none; }
+.about-grid { grid-template-columns: 1fr; gap: 40px; }
+.about-left { display: none; }
+.offers-grid { grid-template-columns: 1fr; }
+.testi-grid { grid-template-columns: 1fr; }
+.offers-header { flex-direction: column; }
+footer { flex-direction: column; text-align: center; }
+.footer-copy { text-align: center; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- WATERMARK -->
+
+<div class="watermark">🔒 Preview · Shermar Trades LLC</div>
+
+<!-- NAV -->
+
+<nav>
+  <div class="nav-logo">Tony Hobbs</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#offers">Training</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#optin">Free Access</a></li>
+  </ul>
+  <a href="#optin" class="nav-cta">Get Started Free</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">Travel · Freedom · Income</div>
+      <h1>Winning Is <span>Your Standard.</span></h1>
+      <p class="hero-sub">
+        Tony Hobbs helps everyday people use TikTok, AI, and proven digital strategies
+        to build real income from their phone — no experience required.
+      </p>
+      <div class="hero-btns">
+        <a href="#optin" class="btn-primary">Claim Free Training</a>
+        <a href="#about" class="btn-outline">Who Is Tony?</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-num">$10K</div>
+            <div class="stat-label">Monthly Goal</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">30</div>
+            <div class="stat-label">Days to Results</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">2K+</div>
+            <div class="stat-label">Community Members</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Phone-Based</div>
+          </div>
+        </div>
+        <div class="hero-card-quote">
+          "If I can go from <strong>zero to consistent income online</strong>, so can you.
+          The blueprint is right here."
+          <br><br><strong>— Tony Hobbs</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="about-image-wrap">
+          <div class="about-image-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span>Photo of Tony</span>
+          </div>
+          <div class="about-accent"></div>
+        </div>
+      </div>
+      <div class="about-text-content">
+        <span class="section-tag">The Story</span>
+        <h2 class="section-title">From Broke to Building a Life of Freedom</h2>
+        <div class="gold-divider"></div>
+        <p>
+          Tony Hobbs isn't your typical internet guru. He's a regular person who figured out
+          how to use free tools — TikTok, AI, and Pinterest — to generate consistent online income
+          without a huge following, without a product, and without any tech background.
+        </p>
+        <p>
+          Today he helps thousands of people use the same simple systems to travel freely,
+          ditch the 9-to-5, and start winning on their own terms.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar"><div class="pillar-dot"></div>TikTok + AI income systems</div>
+          <div class="pillar"><div class="pillar-dot"></div>Pinterest passive income blueprint</div>
+          <div class="pillar"><div class="pillar-dot"></div>Zero-to-income with no experience needed</div>
+          <div class="pillar"><div class="pillar-dot"></div>Live coaching and community support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+
+<section class="offers" id="offers">
+  <div class="section-inner">
+    <div class="offers-header">
+      <div>
+        <span class="section-tag">Training Programs</span>
+        <h2 class="section-title">Pick Your Path to Winning</h2>
+      </div>
+      <p class="section-sub">Every program is built for beginners. All you need is a phone and the will to show up.</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-icon">📱</div>
+        <div class="offer-title">TikTok + AI Blueprint</div>
+        <div class="offer-desc">Learn exactly how to use TikTok and AI tools to start generating $10K/month in under 30 days — step by step, no experience needed.</div>
+        <a href="#optin" class="offer-link">Get Access →</a>
+      </div>
+      <div class="offer-card featured">
+        <div class="offer-icon">🏆</div>
+        <div class="offer-title">Standin' On Business</div>
+        <div class="offer-desc">Tony's flagship training. The complete system for building serious online income — the same blueprint that changed his life and hundreds of others.</div>
+        <a href="#optin" class="offer-link">Get Access →</a>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">📌</div>
+        <div class="offer-title">Pinterest $10K Method</div>
+        <div class="offer-desc">Block everyone you know. Start fresh. Learn how to post daily on Pinterest and build a stream of income that works while you sleep.</div>
+        <a href="#optin" class="offer-link">Get Access →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <span class="section-tag">Real Results</span>
+    <h2 class="section-title">People Are Winning</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I followed Tony's TikTok + AI method and made my first $1,200 in the second week. I never thought this was possible from my phone."</p>
+        <div class="testi-name">Marcus W.</div>
+        <div class="testi-handle">@marcusbuilds · Atlanta, GA</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Tony goes live and actually answers questions. He's the real deal. My Pinterest account hit $4K last month and I only started 6 weeks ago."</p>
+        <div class="testi-name">Trina J.</div>
+        <div class="testi-handle">@trinajacobs · Houston, TX</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Standin' On Business changed how I think about money. The training is simple, it works, and Tony genuinely wants to see you win."</p>
+        <div class="testi-name">Darnell P.</div>
+        <div class="testi-handle">@dpwins · Philadelphia, PA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPT-IN -->
+
+<section class="optin" id="optin">
+  <div class="optin-bg"></div>
+  <div class="section-inner">
+    <div class="optin-inner">
+      <span class="section-tag">Free Instant Access</span>
+      <h2 class="section-title">Your Road to Success Starts Here</h2>
+      <p class="section-sub">Discover how thousands of people just like you are living their dreams — and get Tony's free training sent straight to your inbox.</p>
+      <div class="optin-bullets">
+        <div class="optin-bullet">
+          <span class="optin-bullet-check">✓</span>
+          <span>The exact TikTok + AI system Tony uses to hit $10K months</span>
+        </div>
+        <div class="optin-bullet">
+          <span class="optin-bullet-check">✓</span>
+          <span>The Pinterest blueprint that runs on autopilot</span>
+        </div>
+        <div class="optin-bullet">
+          <span class="optin-bullet-check">✓</span>
+          <span>Invite to Tony's private live coaching community</span>
+        </div>
+      </div>
+      <div class="optin-form">
+        <input type="text" placeholder="Your First Name" />
+        <input type="email" placeholder="Your Best Email Address" />
+        <button type="button">YES! Give Me Instant Access →</button>
+      </div>
+      <p class="optin-privacy">🔒 Your information is 100% secure. No spam, ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-logo">Winning With Tony Hobbs</div>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#offers">Training</a></li>
+    <li><a href="#optin">Free Access</a></li>
+  </ul>
+  <div class="footer-copy">
+    © 2026 Tony Hobbs. All rights reserved.<br>
+    <span style="font-size:11px;color:#555">workwithtonyhobbs.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
